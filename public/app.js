@@ -1,0 +1,1 @@
+try { if (window.THREE) { window.initIphone3D(document.getElementById('phone-stage')); } } catch (error) { console.warn('3D preview unavailable.', error); document.getElementById('phone-stage').hidden = true; }

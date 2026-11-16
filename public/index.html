@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Cruz Code Studio: websites, mobile applications and business automation.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="grade.css?v=5">
+    <link rel="stylesheet" href="skills.css?v=2">
+    <link rel="stylesheet" href="timeline.css?v=4">
+
+    <title>Cruz Code Studio | Full-Stack Developer</title>
+</head>
+<body>
+    <img class="image-gradiant" src="Img/gradient.png" alt="">
+    <div class="layer_blur"></div>
+
+    <noscript><p>Enable JavaScript for skills, the career timeline and contact options. Email: <a href="mailto:cruzcodestudioi@gmail.com">cruzcodestudioi@gmail.com</a>.</p></noscript>
+    <div class="container">
+        <header>
+            <img class='Logo_Img' src="Img/Cruz Code Studio Logo.png" alt="Cruz Code Studio">
+
+            <nav aria-label="Main navigation">
+                <a href="#about" data-scroll-to="about">About</a>
+                <a href="#skills" data-scroll-to="skills">My Skills</a>
+                <a href="#timeline" data-scroll-to="timeline">Work</a>
+                <a href="#contact" data-scroll-to="contact">Contact</a>
+            </nav>
+
+            <button class="btn-sing" id="openContact">Contact</button>
+        </header>
+
+        <main>
+        <div class="content">
+            <div class="tag-box">
+                <div class="tag">Available for Work &wedbar;</div>
+            </div>
+            <h1 class="hello">
+                Hi, I'm Cruz 
+                <span class="hero-greet"> <br>Building Digital Solutions &amp; Automating Business Processes.</span></h1>
+
+            <p class="hero-sub">
+                I develop websites, mobile applications, and custom automation solutions that help businesses streamline operations, eliminate repetitive tasks, and work more efficiently.
+            </p>
+
+            <div class="buttons">
+                <a href="#about" data-scroll-to="about" class="btn-get-started">About Me &gt;</a>
+                <a href="#skills" data-scroll-to="skills" class="btn-get-main">Skills &gt;</a>
+            </div>
+        </div>
+        <div id="phone-stage" class="phone-stage" aria-label="Interactive 3D iPhone model"></div>
+        </main>
+    </div>
+
+    <div class="flow-bg">
+
+    <section class="about_section" id="about">
+
+        <i class="bi bi-braces icon1" aria-hidden="true"></i>
+
+        <i class="bi bi-code-slash icon3" aria-hidden="true"></i>
+
+        <div class="about_me">
+            <h1>Hi, I'm Cruz <br> Full- Stack Developer</h1>
+            <p>Full- Stack Developer | Computer Science | JavaScript / React.js / Python</p>
+        </div>
+
+        <div class="resume">
+            <p>I'm a Developer and Computer Science student with professional experience at Banco Santander, where I contributed to the development and maintenance of internal systems. <br> <br> During this time, I worked on both web-based projects and backend solutions, including building system features and automation tools using Python, PHP, JavaScript, and database technologies. <br> <br>
+            I enjoy working on real-world problem-solving projects and continuously improving my technical skills. In my free time, I like playing games, going to the gym, and staying active.
+            </p>
+
+            <i class="bi bi-code-slash icon4" aria-hidden="true"></i>
+            <i class="bi bi-person-badge-fill icon5" aria-hidden="true"></i>
+
+        </div>
+
+    </section>
+
+    <section class="skills-section" id="skills">
+        <div class="sk-wrap">
+            <div class="sk-head">
+                <h1>Skills</h1>
+                <p>What I work with, and how much I rely on it</p>
+            </div>
+            <div id="skillsRoot"></div>
+        </div>
+    </section>
+
+    <section class="pr_exp" id="timeline">
+        <div class="grid_exp">
+            <div class="title_exp">
+                <h1>Career Timeline</h1>
+                <h2>My professional career</h2>
+            </div>
+
+            <div class="timeline_card">
+                <div class="line"></div>
+                <ol class="endpoints" id="endpoints"></ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-wrap">
+            <div class="contact-head">
+                <span class="contact-ghost" aria-hidden="true">Contact</span>
+                <h1>Get in touch</h1>
+            </div>
+
+            <div class="contact-body">
+                <div class="contact-intro">
+                    <h2>Don't be shy</h2>
+                    <p>Feel free to get in touch with me. I'm always open to discussing new projects, creative ideas or opportunities to be part of your vision.</p>
+                    <ul class="contact-grid" id="contactList"></ul>
+                </div>
+
+                <form class="contact-form" id="contactForm" method="post">
+                    <label class="sr-only" for="cName">Your name</label>
+                    <input id="cName" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Enter your name" required>
+
+                    <label class="sr-only" for="cEmail">Your email</label>
+                    <input id="cEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Enter a valid email address" required>
+
+                    <label class="sr-only" for="cMessage">Your message</label>
+                    <textarea id="cMessage" name="message" maxlength="4000" placeholder="Enter your message" required></textarea>
+
+                    <button type="submit" class="contact-submit">OPEN EMAIL APP</button>
+                    <p id="contactStatus" role="status">This form opens your email app. Review and send the message there.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+    </div>
+
+    <dialog class="tl-dialog" id="timelineDialog" aria-labelledby="tlTitle">
+        <div class="tl-inner">
+            <button type="button" class="tl-close" id="tlClose" aria-label="Close">&times;</button>
+            <h3 id="tlTitle"></h3>
+            <p class="tl-meta" id="tlMeta"></p>
+            <ul class="tl-list" id="tlBody"></ul>
+            <ul class="tl-tags" id="tlTags"></ul>
+        </div>
+    </dialog>
+
+    <dialog class="tl-dialog" id="contactDialog" aria-labelledby="contactTitle">
+        <div class="tl-inner">
+            <button type="button" class="tl-close" id="contactClose" aria-label="Close">&times;</button>
+            <h3 id="contactTitle">Contact</h3>
+            <ul class="contact-grid" id="contactDialogList"></ul>
+        </div>
+    </dialog>
+    <script src="vendor/three.min.js"></script>
+    <script src="iphone3d.js"></script>
+    <script src="functions.js"></script>
+    <script src="scrow.js"></script>
+    <script src="skills.js"></script>
+    <script src="timeline.js?v=4"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

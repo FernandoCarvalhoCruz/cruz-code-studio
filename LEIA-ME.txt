@@ -1,0 +1,19 @@
+PORTFOLIO REVISADO — HOSTINGER
+
+Envie o CONTEUDO do ZIP portfolio-hostinger.zip para public_html no Gerenciador de Arquivos da Hostinger e extraia ali. index.html deve ficar diretamente em public_html. O arquivo oculto .htaccess tambem precisa ser enviado.
+Antes de substituir arquivos de um site existente, baixe uma copia de seguranca. Nao apague instalacoes WordPress ou outros arquivos sem verificar o que existe no dominio.
+Ative o certificado SSL no hPanel e confirme o dominio antes da publicacao. A configuracao .htaccess foi preparada para Apache/LiteSpeed; os cabecalhos precisam ser conferidos no servidor real.
+
+CORRECOES
+- Caminhos relativos para funcionar na raiz ou subpasta.
+- Remocao de scripts e folhas de estilo inexistentes e codigo legado que acessava elementos nulos.
+- Remocao de textos soltos no HTML e correcao da imagem MySQL.
+- Bibliotecas Three.js r128 e Bootstrap Icons 1.13.1 armazenadas localmente. AOS removido: conteudo permanece visivel sem depender de animacao externa.
+- Politica CSP sem scripts inline; restricoes de enquadramento, recursos e permissoes; bloqueio de listagem de diretorio e redirecionamento HTTPS no Apache/LiteSpeed.
+- Formulario com limites e aviso sobre abertura do aplicativo de email. Dados preservados ao abrir o email. Nao existe backend de envio.
+- Ajustes de tamanho do modelo 3D, foco visivel e movimento reduzido.
+
+VALIDACAO
+Sintaxe dos scripts proprios verificada com node --check. Referencias locais HTML/CSS e imagens de skills verificadas automaticamente.
+Nao foram executados testes visuais em navegador nem testes na hospedagem. Esta revisao nao garante ausencia de vulnerabilidades, nem cobre a conta Hostinger, DNS, configuracao de servidor ou todas as vulnerabilidades de bibliotecas de terceiros. Three.js continua na versao usada pelo projeto; migracao para uma versao atual exige revisao da API e teste visual.
+O original na Area de Trabalho foi preservado. Publicacao pendente de acesso a hospedagem e identificacao do dominio.

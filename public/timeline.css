@@ -1,0 +1,157 @@
+/* Career timeline vertical (carregue DEPOIS do grade.css) */
+:root { --accent: #21b7f5; }
+
+.pr_exp {
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(180deg, #141416 10%, #2b2b2b 40%, #3a3a3a 100%);
+}
+
+.grid_exp { width: 90%; display: flex; flex-direction: column; align-items: center; }
+.title_exp { text-align: center; padding-top: 8rem; margin-bottom: 3rem; }
+
+.timeline_card { position: relative; width: min(60rem, 100%); height: auto; padding: 1rem 0 8rem; }
+
+.line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    height: auto;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, transparent, rgba(33, 183, 245, 0.5) 6%, rgba(33, 183, 245, 0.5) 94%, transparent);
+}
+
+.endpoints { position: relative; display: grid; gap: 1rem; list-style: none; }
+
+.endpoints li {
+    display: grid;
+    grid-template-columns: 1fr 4rem 1fr;
+    align-items: center;
+}
+
+/* tempo entre dois endpoints (fica em cima da linha) */
+.endpoints li.gap-item {
+    display: flex;
+    justify-content: center;
+    min-height: 2.4rem;
+}
+
+.gap-label {
+    position: relative;
+    z-index: 1;
+    padding: 0.25rem 0.9rem;
+    border: 1px solid rgba(33, 183, 245, 0.5);
+    border-radius: 50px;
+    background: #1a2132; /* opaco: esconde a linha atrás do texto */
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+/* círculo no eixo */
+.axis {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    position: relative;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    background: #202022;
+}
+
+.axis::after {
+    content: "";
+    position: absolute;
+    inset: -0.7rem;
+    border: 2px solid rgba(33, 183, 245, 0.2);
+    border-radius: 50%;
+}
+
+/* card */
+.tl-card {
+    --inset: inset 0 0 0 transparent;
+    grid-row: 1;
+    display: grid;
+    gap: 0.45rem;
+    padding: 1.4rem 1.6rem;
+    border: 1.5px solid var(--accent);
+    border-radius: 1.4rem;
+    background: rgba(10, 20, 40, 0.75);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(33, 183, 245, 0.18), var(--inset);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.left .tl-card { grid-column: 1; --inset: inset -8px 0 10px -8px var(--accent); }
+.right .tl-card { grid-column: 3; --inset: inset 8px 0 10px -8px var(--accent); }
+
+.tl-card:hover,
+.tl-card:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 0 28px rgba(33, 183, 245, 0.4), var(--inset);
+    outline: none;
+}
+
+.tl-date { color: var(--accent); font-weight: 700; font-size: 0.9rem; }
+.tl-name { font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
+.tl-sum { color: #a9b6d3; font-size: 0.9rem; line-height: 1.45; }
+
+/* janela flutuante */
+.tl-dialog {
+    margin: auto;
+    width: min(34rem, calc(100% - 2rem));
+    max-height: 85vh;
+    overflow: auto;
+    padding: 0;
+    border: 1px solid var(--accent);
+    border-radius: 1.5rem;
+    background: #0d1424;
+    color: #e7e7e7;
+    box-shadow: 0 20px 60px rgba(33, 183, 245, 0.25);
+}
+.tl-dialog::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); }
+.tl-dialog[open] { animation: tlOpen 0.25s ease; }
+@keyframes tlOpen { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
+
+.tl-inner { position: relative; padding: 1.75rem; }
+.tl-close { position: absolute; top: 0.75rem; right: 1rem; background: none; border: 0; color: inherit; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.tl-dialog h3 { padding-right: 2rem; font-size: 1.6rem; line-height: 1.2; }
+.tl-meta { margin: 0.4rem 0 1.2rem; color: #a9b6d3; font-size: 0.95rem; }
+.tl-meta span { display: block; }
+.tl-list { display: grid; gap: 0.7rem; padding-left: 1.1rem; }
+.tl-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; list-style: none; }
+.tl-tags li { border: 1px solid var(--accent); border-radius: 50px; padding: 0.15rem 0.8rem; font-size: 0.85rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .tl-dialog[open] { animation: none; }
+    .tl-card { transition: none; }
+}
+
+/* mobile: eixo à esquerda, cards à direita */
+@media (max-width: 768px) {
+    .line { left: 1rem; }
+    .endpoints li { grid-template-columns: 2.2rem minmax(0, 1fr); }
+    .axis { grid-column: 1; }
+    .left .tl-card, .right .tl-card {
+        grid-column: 2;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        --inset: inset 8px 0 10px -8px var(--accent);
+    }
+
+    /* no mobile o rótulo fica alinhado com os cards, ao lado da linha */
+    .endpoints li.gap-item { justify-content: flex-start; padding-left: 2.2rem; }
+    .tl-inner { padding: 1.4rem; }
+    .tl-dialog h3 { font-size: 1.35rem; }
+}

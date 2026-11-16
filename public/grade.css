@@ -1,0 +1,1072 @@
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #141416;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: #e7e7e7;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* Gradiant Blur */
+
+.image-gradiant {
+    position: absolute;
+    top: 0;
+    right: 0;
+    opacity: 0.5;
+    z-index: -1;
+}
+
+.layer_blur {
+    height: 0;
+    width: 30rem;
+    position: absolute;
+    top: 20%;
+    right: 0;
+    box-shadow: 0 0 700px 15px white;
+    rotate: -30deg;
+    z-index: -1;
+}
+
+.Logo_Img{
+    height: 5rem;
+    width: 5rem;
+}
+
+/* Container*/
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 0 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+header {
+    display: flex;
+    backdrop-filter: blur(10px);
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5rem;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 3rem;
+    font-weight: 300;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-left: -5%;
+    z-index: 999;
+}
+nav a {
+    font-size: 1rem;
+    letter-spacing: 0.1rem;
+    transition: color 0.2s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+nav a:hover {
+    color: #a7a7a7;
+}
+
+.btn-sing {
+    background-color: white;
+    color: black;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-sing:hover{
+    background-color: #21b7f5;
+    border: #141416;
+    color: white;
+}
+
+/*Main Content*/
+
+main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 3vw, 3rem);
+    min-height: calc(90vh - 6rem);
+    padding: 0 clamp(1rem, 4vw, 4rem);
+}
+
+.content {
+    flex: 1 1 52%;
+    max-width: 40rem;
+    z-index: 999;
+}
+
+.tag-box {
+    position: relative;
+    width: 18rem;
+    height: 2.5rem;
+    border-radius: 50px;
+    background: linear-gradient(to right, #656565, #1042f9, #21b7f5, #116fe7, #757575, #656565);
+    background-size: 200%;
+    animation: animationGradiant 2.5s linear infinite;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+
+}
+
+@keyframes animationGradiant {
+    to {
+        background-position: 200%;
+    }
+}
+
+.tag-box .tag {
+    position: absolute;
+    inset: 3px 3px 3px 3px;
+    background-color: #141416;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.5s ease;
+    cursor: pointer;
+}
+
+.tag-box .tag:hover {
+    color: #116fe7;
+}
+
+.content h1 {
+    font-size: 4rem;
+    font-weight: 600;
+    margin: 2rem 0;
+    line-height: 1;
+}
+
+.buttons{
+    display: flex;
+    gap: 1rem;
+}
+
+.buttons a {
+    color: #116fe7;
+}
+
+.btn-get-main {
+    text-decoration: none;
+    background-color: #ffff;
+    color: black;
+    padding: 0.6rem 2.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    transition: background-color 1.8s ease;
+}
+
+.btn-get-started:hover {
+    background-color: rgb(255, 255, 255);
+}
+
+.btn-get-started  {
+    text-decoration: none;
+    border: 1px solid #2a2a2a;
+    color: black;
+    padding: 0.7rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    transition: background-color 0.2s ease;
+    letter-spacing: 0.1rem;
+}
+
+.btn-get-main:hover {
+    background-color: #030b25;
+}
+
+.robot-3d {
+    position: absolute;
+    top: 0;
+    scale: 1;
+    right: -25rem;
+}
+
+/* Tablet responsive*/
+
+@media (max-width: 1300px){
+    header {
+        padding: 1rem 0.5rem;
+    }
+    .robot-3d {
+        scale: 0.7;
+        top: -20%;
+        right: -3%;
+    }
+}
+
+@media (max-width: 768px) {
+    main {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 0;
+        min-height: calc(100vh - 7rem);
+        padding: 1.5rem 1rem;
+    }
+
+    header {
+        padding: 1rem 0.1rem;
+    }
+
+    nav {
+        display: none;
+    }
+    header h1{
+        font-size: 2rem;
+    }
+    .content {
+        flex: none;
+        width: 100%;
+        max-width: 30rem;
+    }
+    .tag-box{
+        width: 12rem;
+    }
+
+    .robot-3d{
+        right: -10px;
+    }
+
+    .content h1 {
+        font-size: 2.5rem;
+    }
+
+    .phone-stage {
+        align-self: center;
+        flex: none;
+        width: min(100%, 360px);
+        height: min(48vh, 400px);
+        min-height: 260px;
+    }
+    .btn-get-started,
+    .btn-get-main {
+        font-size: 0.7rem;
+        padding: 0rem 1.3rem;
+        letter-spacing: 0.0rem;
+    }
+}
+
+/* Section 2 (about me) */
+
+.about_section {
+    display: flex;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: 10rem;
+    background: linear-gradient(to bottom, #141416, #116fe7);
+    align-items: center;
+}
+
+.about_me{
+    width: 100%;
+}
+
+.about_me h1{
+    font-size: 3rem;
+    font-weight: bold;
+    line-height: 1;
+    padding-bottom: 1rem;
+}
+
+.resume{
+    margin-left: 10rem;
+}
+
+.phone-stage {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 46%;
+    width: 46%;
+    height: min(72vh, 680px);
+    min-height: 400px;
+    cursor: grab;
+    touch-action: none;
+}
+
+.phone-stage.dragging {
+    cursor: grabbing;
+}
+
+.phone-stage canvas {
+    display: block;
+}
+
+.icon1 {
+    position: absolute;
+    scale: 4;
+    top: 110vh;
+    animation: pulse 4s ease-in-out infinite;
+    
+}
+
+.icon2 {
+    position: absolute;
+    scale: 4;
+    top: 130vh;
+    right: 50rem;
+    transform: rotate(15deg);
+    animation: pulse 3.5s ease-in-out infinite;
+}
+
+.icon3 {
+    position: absolute;
+    scale: 4;
+    top: 180vh;
+    right: 86rem;
+    transform: rotate(30deg);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.icon4 {
+    position: absolute;
+    scale: 4;
+    top: 120vh;
+    right: 26rem;
+    transform: rotate(30deg);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+.icon5 {
+    position: absolute;
+    scale: 4;
+    top: 110vh;
+    right: 6rem;
+    transform: rotate(-40deg);
+    animation: pulse 2.5s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+    .phone-stage {
+        flex: 0 0 auto;
+        width: min(100%, 360px);
+        height: min(48vh, 400px);
+        min-height: 260px;
+    }
+
+    .about_section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2rem;
+        padding: 7rem 2rem 4rem;
+    }
+
+    .about_me {
+        width: auto;
+    }
+
+    .about_me h1 {
+        font-size: 2.5rem;
+    }
+
+    .resume {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+        margin-left: 0;
+    }
+
+    .icon5 {
+        display: none;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+
+.my_skills {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(
+    180deg,
+    #116fe7 10%,
+    #141416 60%
+  );
+}
+
+.img_skills {
+  display: flex;
+  flex-wrap: wrap; 
+  gap: 20px;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+}
+
+.img_skills li {
+  /*background-color: #2a2a2a;*/
+  width: 120px;
+  height: 120px;
+  display: flex;
+  font-weight: bold;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+
+}
+
+.img_skills img {
+    padding-bottom: 0.5rem;
+    width: 90px;
+}
+
+.title_skills {
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.title_skills.active-mode {
+  filter: blur(6px);
+  opacity: 0.4;
+}
+
+.title_skills {
+    padding-top: 11rem;
+    font-size: 2rem;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    padding-bottom: 4.5rem;
+}
+
+.img_skills li.active {
+  position: fixed;
+  left: 20rem;
+  top: 50%;
+  transform: translateY(-50%) scale(2.5);
+  z-index: 1;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.img_skills li {
+  transition: 
+    transform 0.3s ease,
+    filter 0.3s ease,
+    opacity 0.3s ease;
+}
+
+/* quando alguma skill estiver ativa */
+.img_skills.active-mode li {
+  filter: blur(6px);
+  opacity: 0.4;
+}
+
+
+/* a clicada NÃO fica borrada */
+.img_skills.active-mode li.active {
+  filter: blur(0);
+  opacity: 1;
+  z-index: 10;
+}
+
+.skill-grid {
+    box-shadow: -8px 16px 16px rgba(227, 79, 38, 0.2);
+    backdrop-filter: blur(20px);
+    padding: 1rem;
+    font-size: 2rem;
+    border: solid 1px rgb(227, 79, 38);
+    border-radius: 2rem;
+    font-size: medium;
+    color: white;
+    transform: translateY(-50%);
+    width: 40rem;
+    right: 8rem;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    display: none;
+}
+
+.skill-grid.visible {
+  box-shadow: -8px 16px 16px rgba(227, 79, 38, 0.2);
+    backdrop-filter: blur(20px);
+    padding: 1rem;
+    font-size: 2rem;
+    border: solid 1px rgb(227, 79, 38);
+    border-radius: 2rem;
+    font-size: medium;
+    color: white;
+    width: 40rem;
+    right: 1rem;
+    min-height: auto;
+    position: fixed;
+    top: 48%;
+    left: 45%;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    display: block;
+}
+
+.skill-grid p{
+    color: rgb(235, 235, 235);
+    font-size: 1.5rem;
+}
+
+.skill-grid span {
+    color: white;
+}
+
+.pr_exp {
+    display: flex;
+    justify-content: center;
+
+    min-height: 100vh;
+    width: 100%;
+
+    padding: 0rem;
+
+    background: linear-gradient(180deg, #141416 10%, #2b2b2b 40%, #3a3a3a 100%);
+}
+
+.grid_exp {
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* 👈 centraliza tudo */
+}
+
+/* 👇 AGORA FUNCIONA */
+.title_exp {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: white;
+    transform: translateY(-50%);
+}
+
+.timeline_card {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    padding-top: 2rem;
+}
+
+/* Contact (carregue depois do timeline.css) */
+.contact {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    min-height: 90vh;
+    padding: 7rem 1.5rem 6rem;
+    background:
+        radial-gradient(40rem 30rem at 12% 25%, rgba(17, 111, 231, 0.38), transparent 60%),
+        radial-gradient(34rem 28rem at 92% 85%, rgba(33, 183, 245, 0.26), transparent 60%),
+        linear-gradient(180deg, #3a3a3a, #141416 35%);
+}
+
+/* pontinhos sutis no fundo */
+.contact::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 75%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 30%, #000 75%, transparent);
+    pointer-events: none;
+}
+
+.contact-wrap { position: relative; width: min(64rem, 100%); align-self: center; }
+
+/* título: "CONTACT" fantasma + "GET IN TOUCH" por cima */
+.contact-head {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: clamp(7rem, 18vw, 12rem);
+    margin-bottom: 3.5rem;
+}
+
+.contact-ghost {
+    position: absolute;
+    font-size: clamp(4.5rem, 17vw, 13rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.07);
+    user-select: none;
+}
+
+.contact-head h1 {
+    position: relative;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--accent, #21b7f5);
+}
+
+.contact-body {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3.5rem;
+}
+
+.contact-intro h2 { font-size: 1.8rem; line-height: 1.2; margin-bottom: 1rem; }
+.contact-intro p { max-width: 24rem; color: #d3d8e4; }
+
+/* lista de contatos (section) */
+.contact-grid { display: grid; gap: 1.1rem; list-style: none; text-align: left; }
+.contact .contact-grid { margin-top: 2rem; gap: 1.3rem; }
+
+.contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.9rem;
+    background: rgba(10, 20, 40, 0.75);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-link i { font-size: 1.6rem; color: var(--accent, #21b7f5); }
+.contact-label { display: block; font-size: 0.85rem; color: #a9b6d3; }
+.contact-value { display: block; font-weight: 600; overflow-wrap: anywhere; transition: color 0.2s ease; }
+
+/* na section os contatos ficam sem caixa; na janela continuam como cards */
+.contact .contact-link { padding: 0; border: 0; border-radius: 0; background: none; }
+.contact .contact-link i { font-size: 2rem; }
+.contact .contact-link:hover,
+.contact .contact-link:focus-visible { transform: translateX(4px); outline: none; }
+.contact .contact-link:hover .contact-value,
+.contact .contact-link:focus-visible .contact-value { color: var(--accent, #21b7f5); }
+
+.tl-dialog .contact-link:hover,
+.tl-dialog .contact-link:focus-visible {
+    border-color: var(--accent, #21b7f5);
+    box-shadow: 0 0 22px rgba(33, 183, 245, 0.35);
+    transform: translateY(-2px);
+    outline: none;
+}
+.tl-dialog .contact-grid { margin-top: 1rem; }
+
+/* formulário */
+.contact-form { display: grid; gap: 1rem; align-content: start; }
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 0.4rem;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-form textarea { min-height: 9rem; resize: vertical; }
+.contact-form ::placeholder { color: #9aa3b5; }
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent, #21b7f5);
+    box-shadow: 0 0 0 3px rgba(33, 183, 245, 0.25);
+}
+
+.contact-submit {
+    justify-self: start;
+    padding: 0.8rem 2.4rem;
+    border: 0;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #116fe7, #21b7f5);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(33, 183, 245, 0.4); }
+.contact-submit:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .contact-body { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-link, .contact-submit { transition: none; }
+}
+
+/* Fundo contínuo: About -> Skills -> Timeline -> Contact (carregue por último) */
+
+.flow-bg {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    /* começa igual ao fundo do hero (#141416), então não existe emenda no topo */
+    background: linear-gradient(
+        180deg,
+        #141416 0%,
+        #0c1226 22%,
+        #0a1024 50%,
+        #0c1226 75%,
+        #141416 100%
+    );
+}
+
+/* brilhos coloridos que derivam devagar.
+   A máscara apaga os brilhos nas pontas, para nenhum ser cortado em linha reta. */
+.flow-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0 -10%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(34rem 26rem at 85% 14%, rgba(33, 183, 245, 0.34), transparent 65%),
+        radial-gradient(40rem 30rem at 8% 28%,  rgba(124, 92, 255, 0.36), transparent 65%),
+        radial-gradient(36rem 28rem at 90% 44%, rgba(17, 111, 231, 0.44), transparent 65%),
+        radial-gradient(40rem 30rem at 6% 60%,  rgba(33, 183, 245, 0.30), transparent 65%),
+        radial-gradient(38rem 28rem at 82% 76%, rgba(124, 92, 255, 0.32), transparent 65%),
+        radial-gradient(34rem 26rem at 14% 90%, rgba(17, 111, 231, 0.36), transparent 65%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    animation: flowDrift 28s ease-in-out infinite alternate;
+}
+
+/* grade de pontinhos que some nas pontas */
+.flow-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+
+@keyframes flowDrift {
+    from { transform: translate3d(-2%, 0, 0); }
+    to   { transform: translate3d(2%, 0, 0); }
+}
+
+/* as sections deixam o fundo aparecer */
+.flow-bg .about_section,
+.flow-bg .my_skills,
+.flow-bg .pr_exp,
+.flow-bg .contact {
+    background: none;
+}
+
+/* o contato usa o fundo contínuo: sem pontinhos próprios (evita grade dupla) */
+.flow-bg .contact::before { display: none; }
+
+/* os ícones se posicionam a partir do topo do About (antes: topo da página) */
+.icon1 { top: 10vh; }
+.icon3 { top: 80vh; }
+.icon4 { top: 20vh; }
+.icon5 { top: 10vh; }
+
+@media (prefers-reduced-motion: reduce) {
+    .flow-bg::before { animation: none; }
+}
+
+/* Hero: título, áreas e descrição */
+.content h1.hello {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    margin: 2rem 0 1.2rem;
+}
+
+.hero-greet {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: #a2a3a3;
+    font-size: 0.5em;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-bottom: 1.2rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent, #21b7f5);
+}
+
+.hero-sub {
+    max-width: 32rem;
+    margin-bottom: 2rem;
+    color: #ffffff;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .content h1.hello { font-size: 1.8rem; }
+    .hero-tags { font-size: 1rem; }
+    .hero-sub { font-size: 0.95rem; }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.5rem 0.75rem;
+        padding: 0.75rem 0;
+    }
+
+    header nav {
+        display: flex;
+        grid-column: 1 / -1;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.2rem;
+        margin-left: 0;
+    }
+
+    nav a {
+        padding: 0.35rem 0;
+        font-size: 0.8rem;
+        letter-spacing: 0.03rem;
+    }
+
+    .btn-sing {
+        padding: 0.65rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
+    main {
+        min-height: auto;
+        padding: 1.5rem 0.25rem 2rem;
+    }
+
+    .content {
+        max-width: none;
+    }
+
+    .content h1.hello {
+        font-size: clamp(1.8rem, 8vw, 2.25rem);
+    }
+
+    .buttons {
+        flex-wrap: wrap;
+    }
+
+    .buttons a {
+        text-align: center;
+    }
+
+    .phone-stage {
+        width: min(100%, 360px);
+        height: min(45vh, 360px);
+        min-height: 220px;
+    }
+
+    .about_section {
+        min-height: 0;
+        padding: 5rem 1.25rem 3.5rem;
+        gap: 1.5rem;
+    }
+
+    .about_me h1 {
+        font-size: clamp(2rem, 9vw, 2.5rem);
+    }
+
+    .skills-section {
+        padding: 5rem 1.25rem 4rem;
+    }
+
+    .sk-head h1 {
+        font-size: clamp(2.2rem, 10vw, 3rem);
+    }
+
+    .pr_exp {
+        min-height: 0;
+        padding: 1rem 0 3rem;
+    }
+
+    .grid_exp {
+        width: calc(100% - 2rem);
+    }
+
+    .title_exp {
+        padding-top: 4rem;
+        margin-bottom: 2rem;
+    }
+
+    .title_exp h1 {
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+    }
+
+    .title_exp h2 {
+        font-size: clamp(1.1rem, 5vw, 1.5rem);
+    }
+
+    .timeline_card {
+        width: 100%;
+        padding-bottom: 3rem;
+    }
+
+    .contact {
+        min-height: 0;
+        padding: 5rem 1.25rem 4rem;
+    }
+
+    .contact-head {
+        margin-bottom: 2rem;
+    }
+
+    .contact-body {
+        gap: 2rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+    .Logo_Img {
+        width: 4.25rem;
+        height: 4.25rem;
+    }
+
+    header nav {
+        column-gap: 0.85rem;
+    }
+
+    .timeline_card {
+        padding-bottom: 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .contact-ghost {
+        font-size: clamp(2.7rem, 13vw, 3.5rem);
+    }
+}
+/* Accessibility and small-screen safeguards. */
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid #21b7f5; outline-offset: 4px; }
+.phone-stage { flex: 1 1 40%; width: min(100%, 460px); height: 560px; min-width: 0; }
+.phone-stage canvas { display: block; max-width: 100%; touch-action: pan-y; }
+@media(max-width:768px) { .phone-stage { flex: none; height: 360px; align-self: center; } }
+@media(prefers-reduced-motion:reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Mobile navigation: one full-width row, with accessible touch targets. */
+@media (max-width: 768px) {
+    header {
+        grid-template-columns: minmax(0, 1fr) auto;
+        row-gap: 1rem;
+    }
+    header .Logo_Img { grid-column: 1; grid-row: 1; }
+    header .btn-sing { grid-column: 2; grid-row: 1; min-height: 44px; }
+    header nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        gap: 0.25rem;
+        padding: 0.35rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 1rem;
+        background: #1b1e27;
+        z-index: auto;
+    }
+    header nav a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.5rem 0.15rem;
+        border-radius: 0.65rem;
+        text-align: center;
+        font-size: clamp(0.75rem, 3vw, 0.95rem);
+        line-height: 1.35;
+        letter-spacing: normal;
+        overflow-wrap: anywhere;
+    }
+    header nav a:hover, header nav a:focus-visible {
+        color: #fff;
+        background: #263650;
+    }
+    .about_me, .resume { min-width: 0; overflow-wrap: anywhere; }
+    .phone-stage { touch-action: pan-y; }
+}
+/* Decorative, absolutely positioned icons must never cover the mobile bio. */
+@media (max-width: 1024px) {
+    .about_section .icon1,
+    .about_section .icon3,
+    .about_section .icon4,
+    .about_section .icon5 { display: none; }
+}
