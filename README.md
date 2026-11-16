@@ -1,6 +1,6 @@
 # Cruz Code Studio
 
-Portfólio publicado no Cloudflare Workers como `white-hall-1dd9`, com domínio `cruzcodestudio.com`.
+Portfólio publicado no Cloudflare Workers como `portfolio-cruzcode`, com domínio `cruzcodestudio.com`.
 
 ## Arquivos
 
