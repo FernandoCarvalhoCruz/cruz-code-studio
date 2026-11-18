@@ -5,7 +5,7 @@ const INSTAGRAM_NAME = 'Cruz Code';
 const contacts = [
   { icon: 'bi-linkedin', label: 'LinkedIn', value: 'fernando-cruz', href: 'https://www.linkedin.com/in/fernando-cruz-676006277/', external: true },
   { icon: 'bi-instagram', label: 'Instagram', value: 'Cruz Code', href: 'https://www.instagram.com/cruzcodestudio/', external: true },
-  { icon: 'bi-envelope', label: 'Email', value: 'cruzcodestudioi@gmail.com', href: 'mailto:cruzcodestudioi@gmail.com' },
+  { icon: 'bi-envelope', label: 'Email', value: 'cruzcodestudio@gmail.com', href: 'mailto:cruzcodestudio@gmail.com' },
   { icon: 'bi-telephone', label: 'Phone (Australia)', value: '+61 481 701 526', href: 'tel:+61481701526' },
 ];
 
@@ -58,6 +58,6 @@ contactForm.addEventListener('submit', (e) => {
   const data = new FormData(contactForm);
   const subject = encodeURIComponent(`Portfolio contact from ${data.get('name')}`);
   const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`);
-  window.location.href = `mailto:cruzcodestudioi@gmail.com?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:cruzcodestudio@gmail.com?subject=${subject}&body=${body}`;
   document.getElementById('contactStatus').textContent = 'Your email app was requested. Send the message there. If it did not open, use the email link alongside this form.';
 });
